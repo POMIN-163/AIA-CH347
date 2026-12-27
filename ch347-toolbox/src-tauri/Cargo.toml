@@ -1,0 +1,54 @@
+[package]
+name = "ch347-toolbox"
+version = "1.0.0"
+description = "CH347 Toolbox - UART/I2C/SPI/GPIO host tool"
+authors = ["you"]
+edition = "2024"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "ch347_toolbox_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+# 默认内嵌前端（frontendDist）：纯 cargo build 出的 exe 也独立可运行，不再连 devUrl 白屏。
+# `tauri dev` 由 CLI 以 --no-default-features 走 devUrl 热更新，不受影响。
+# 注意：纯 cargo build 不执行 beforeBuildCommand，嵌入的是上次 npm build 的 dist（可能略旧），
+# 正式发布仍必须 npm run tauri build。
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+libloading = "0.8"
+serialport = "4.10"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "gif"] }
+rmcp = { version = "3.9", features = ["transport-streamable-http-server"] }
+axum = "0.8"
+tokio = { version = "1", features = ["net", "macros", "time"] }
+tokio-util = "0.7"
+uuid = { version = "1", features = ["v4"] }
+
+# Windows 专用：注册表扫描 COM 口友好名（serial.rs）
+[target.'cfg(windows)'.dependencies]
+winreg = "0.56"
+
+
+# Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true

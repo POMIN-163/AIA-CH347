@@ -1,0 +1,69 @@
+title: "主板接口接线图"
+
+width: 1
+height: 32
+
+pins:
+  left:
+
+  right:
+    # --- 第一组：原左侧 10 针 (反转) ---
+    - [ "GND:gnd" ]
+    - [ "CH8:gpio" ]
+    - [ "CH7:gpio" ]
+    - [ "CH6:gpio" ]
+    - [ "CH5:gpio" ]
+    - [ "CH4:gpio" ]
+    - [ "CH3:gpio" ]
+    - [ "CH2:gpio" ]
+    - [ "CH1:gpio" ]
+    - [ "3.3V:power" ]
+    - []
+    
+    # --- 第二组：原右侧 10 针 (反转) ---
+    - [ "GND:gnd" ]
+    - [ "GND:gnd" ]
+    - [ "BOOT:ctrl" ]
+    - [ "RST:ctrl" ]
+    - [ "TCK:jtag" ]
+    - [ "TMS:jtag" ]
+    - [ "RXD0:uart" ]
+    - [ "TXD0:uart" ]
+    - [ "5V:power" ]
+    - [ "5V:power" ]
+    - []
+    - []
+    
+    # --- 第三组：顶部 8 针 (反转) ---
+    - [ "GND:gnd" ]
+    - [ "SDA:i2c" ]
+    - [ "SCL:i2c" ]
+    - [ "3.3V:power" ]
+    - [ "GND:gnd" ]
+    - [ "RXD1:uart" ]
+    - [ "TXD1:uart" ]
+    - [ "3.3V:power" ]
+
+# 加深颜色的定义保留
+types:
+  power:
+    bgcolor: "#D32F2F" # 深红色
+    label: "POWER"
+  gnd:
+    bgcolor: "#424242" # 深灰色
+    label: "GND"
+  uart:
+    bgcolor: "#388E3C" # 深绿色
+    label: "UART"
+  i2c:
+    bgcolor: "#1976D2" # 深蓝色
+    label: "I2C"
+  jtag:
+    bgcolor: "#E64A19" # 深橙色
+    label: "JTAG"
+  ctrl:
+    bgcolor: "#FBC02D" # 亮黄色
+    label: "CTRL"
+  gpio:
+    bgcolor: "#616161" # 深灰偏黑
+    label: "GPIO"
